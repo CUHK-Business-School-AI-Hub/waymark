@@ -1,0 +1,4 @@
+interface:
+  display_name: "Waymark"
+  short_description: "Turn fuzzy operations into SOP waymarks"
+  default_prompt: "Use $waymark to clarify this operational process and land it as a reusable SOP."
