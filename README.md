@@ -2,7 +2,7 @@
 
 Waymark turns fuzzy operational knowledge into durable human SOPs and agent execution playbooks.
 
-中文一句话：Waymark 帮管理者把模糊的业务流程、筛选标准、培训方案或人机协作经验，通过访谈、质疑和边界澄清，落成可复用的 Markdown SOP。
+Waymark 帮管理者把模糊的业务流程、筛选标准、培训方案或人机协作经验，通过访谈、质疑和边界澄清，落成可复用的 Markdown SOP。
 
 ## What It Does
 
