@@ -1,100 +1,91 @@
 # Waymark
 
-Waymark turns fuzzy operational knowledge into durable human SOPs and agent execution playbooks.
+**Turn “let me explain how we do this” into a guide your team can actually use.**
 
-Waymark 帮管理者把模糊的业务流程、筛选标准、培训方案或人机协作经验，通过访谈、质疑和边界澄清，落成可复用的 Markdown SOP。
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文（香港）](README.zh-HK.md)
 
-## What It Does
+You know how the work gets done. Writing it down is often the hard part: the exceptions, the judgment calls, the things an experienced colleague just knows.
 
-Waymark is a portable Agent Skill for Codex, Cursor, and Claude Code. It helps an agent:
+Waymark helps you talk through that knowledge, one useful question at a time, and turn it into a reusable standard operating procedure (SOP) or AI agent playbook. Bring a rough idea, an existing process, or a few messy notes. You don't need a finished brief to get started.
 
-- interview managers and domain experts before drafting;
-- challenge hidden assumptions instead of merely agreeing;
-- collect physical-world context, tacit knowledge, tools, roles, timing, and exceptions;
-- clarify positive and negative screening criteria;
-- compare at least two options for major decisions unless a clear best practice exists;
-- create human SOPs, agent playbooks, hybrid human-agent guides, or portable skill drafts;
-- land reusable artifacts under `docs/SOPS/` instead of leaving knowledge trapped in chat.
+It is an Agent Skill for **Codex, Cursor, and Claude Code**: a folder of instructions and templates that your agent can read.
 
-## When To Use It
+## Start with something familiar
 
-Use Waymark for recurring operational processes such as:
+- “Help our new colleague learn the job without asking the same questions every day.”
+- “We track competitors, but everyone has a different idea of what counts as news.”
+- “Let's agree on what AI can handle and when a person should step in.”
+- “This process works when I'm here. Help me make it easier to hand over.”
 
-- daily monitoring routines for products, competitors, news, or negative sentiment;
-- onboarding and training plans;
-- screening, intake, triage, or approval workflows;
-- human-agent collaboration procedures;
-- early drafts of reusable agent skills.
+Waymark is a good fit for recurring work: monitoring, onboarding, screening, approvals, and human–AI collaboration. For a simple one-off task, use your agent directly unless you also want a reusable guide.
 
-Do not use it for simple one-off tasks unless the user wants a reusable SOP or playbook.
+## What working with Waymark feels like
 
-## Skill Structure
+1. **Start with your situation.** Waymark reads relevant existing documents and asks about the people, tools, timing, and practical constraints.
+2. **Work through the tricky parts.** It asks one question at a time during exploration, offers a suggested answer when useful, and gently challenges assumptions that could cause problems. For major choices without an obvious best practice, it compares viable options.
+3. **Make the boundaries clear.** Together, you identify what belongs, what should be excluded, and what needs human judgment. Uncertain details stay visible.
+4. **Save something useful.** When the discussion is ready, Waymark checks whether you'd like it written up. The default home is `docs/SOPS/`, with an index to help you find it again.
 
-```text
-waymark/
-├── SKILL.md
-├── agents/
-│   └── openai.yaml
-├── assets/
-│   ├── portable-skill-template.md
-│   ├── sop-template.md
-│   └── sops-readme-template.md
-└── references/
-    ├── cross-agent-compatibility.md
-    ├── question-bank.md
-    └── review-rubric.md
-```
+The output can be a guide for people, an agent playbook, a combined workflow, or a draft skill. Documents use your language unless you request another one.
 
-`SKILL.md` is the canonical source of truth. Adapter files and UI metadata should stay thin and point back to the canonical skill instructions.
+## Install
 
-## Installation
+Download or clone [this repository](https://github.com/CUHK-Business-School-AI-Hub/waymark), then create a `waymark` folder in **one** of the locations below. Copy `SKILL.md`, `references/`, and `assets/` into it; optionally include `agents/` for Codex UI metadata. You don't need the presentation or generated output files.
 
-### Codex
+| Tool | For this project | For your local projects |
+| --- | --- | --- |
+| Codex | `.agents/skills/waymark/` | `~/.agents/skills/waymark/` |
+| Cursor | `.cursor/skills/waymark/` | `~/.cursor/skills/waymark/` |
+| Claude Code | `.claude/skills/waymark/` | `~/.claude/skills/waymark/` |
 
-Copy the `waymark` folder into your Codex skills directory or another Codex-supported skill location.
+Project paths are relative to the project where you want to use Waymark. `~` means your home folder. In every case, the final path should end in `waymark/SKILL.md`.
 
-### Cursor
+These paths follow the official [Codex](https://learn.chatgpt.com/docs/build-skills), [Cursor](https://cursor.com/docs/skills), and [Claude Code](https://code.claude.com/docs/en/skills) documentation, checked on 12 September 2026. Local personal installations apply to your machine; remote environments may need their own installation.
 
-Copy the folder to:
+## Try it
+
+After installation, ask your agent:
 
 ```text
-.cursor/skills/waymark/
+Use the waymark skill to help us clarify our daily competitor monitoring process.
+Interview me first, help me spot gaps, and turn the agreed process into an SOP
+in docs/SOPS/. Write it in English.
 ```
 
-The canonical file should be:
+In Codex CLI or the IDE extension, you can mention `$waymark`; in Claude Code, use `/waymark`. You can also select the skill through your tool's skill menu. If it doesn't appear, check the installation path and start a new session.
+
+For example, a conversation might begin like this (illustrative, not a recorded run):
+
+> **You:** We want to keep an eye on competitor launches and customer complaints.
+>
+> **Waymark:** What will your team do with the daily summary? I'd suggest using it to decide what deserves a closer look; that will help us choose what to include.
+>
+> **You:** The product manager will review it each morning and pick anything that needs follow-up.
+
+From there, you can work out sources, exclusions, responsibilities, and escalation rules. A resulting folder might look like:
 
 ```text
-.cursor/skills/waymark/SKILL.md
+docs/SOPS/
+├── README.md
+└── competitor-monitoring.md
 ```
 
-### Claude Code
+The guide records the agreed steps, examples and counterexamples, checks, ownership, and open questions. Creating it does not set up a scheduled monitor or connect external tools; those are separate implementation tasks.
 
-Copy the folder to:
+## Why Waymark?
 
-```text
-.claude/skills/waymark/
-```
+Waymark is inspired by Matt Pocock's [grill-me](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) and its habit of questioning a plan before running with it. Thank you, Matt, for sharing that approach.
 
-The canonical file should be:
+Waymark brings that spirit to everyday operations, with attention to tacit knowledge, inclusion and exclusion criteria, human responsibilities, and a document someone else can follow later. It is maintained independently and doesn't require the upstream skills to be installed.
 
-```text
-.claude/skills/waymark/SKILL.md
-```
+For an upstream comparison and proposed next improvements, see the [practice review](docs/research/2026-09-12-upstream-practices.md) (Simplified Chinese). Those proposals are separate from the current behavior described here.
 
-## Example Prompt
+## Inside the skill
 
-```text
-Use $waymark to clarify our daily competitor product and negative sentiment monitoring process. Interview me first, challenge unclear assumptions, and once we are ready, land the SOP in docs/SOPS/.
-```
+[SKILL.md](SKILL.md) defines the behavior. [references/](references/) holds the question bank, review rubric, and compatibility guidance; [assets/](assets/) contains the document templates. [agents/openai.yaml](agents/openai.yaml) provides optional Codex metadata.
 
-## Design Principles
+## Help make it better
 
-- Do not rush to draft.
-- Do not silently infer critical context.
-- Do not merely agree with the user's framing.
-- Always capture both what qualifies and what must be excluded.
-- Always ask whether to land the document when the conversation is ready to close.
+Have a question that worked well, an awkward interview, or a handover that exposed a gap? We'd love to learn from it. Open an [issue](https://github.com/CUHK-Business-School-AI-Hub/waymark/issues) or see [CONTRIBUTING.md](CONTRIBUTING.md). Please remove private details from examples and keep the three README versions aligned when changing shared information.
 
-## License
-
-MIT License. See [LICENSE](LICENSE).
+Released under the [MIT License](LICENSE).
