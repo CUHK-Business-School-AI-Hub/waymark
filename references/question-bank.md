@@ -1,6 +1,6 @@
 # Waymark Question Bank
 
-Use this bank selectively. Ask only the questions that change scope, risk, execution, or document quality.
+Use this bank only to address missing information that changes scope, risk, execution, or document quality. Reuse answers from the conversation and available documents. Skip settled choices; this is not a required interview checklist.
 
 ## First Classification
 
@@ -71,7 +71,7 @@ Use this bank selectively. Ask only the questions that change scope, risk, execu
 
 ## Major Decisions
 
-For each major decision without a clear best practice, compare at least two options:
+For unresolved choices with materially different outcomes, compare viable options and recommend one. Do not reopen settled decisions or force alternatives for routine details:
 
 - Manual, semi-automated, or fully automated?
 - Fixed schedule or trigger-based?

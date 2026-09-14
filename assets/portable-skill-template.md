@@ -1,8 +1,8 @@
 ---
 name: <skill-name>
 description: >-
-  <What the skill does. Include specific triggers, contexts, and when not to use
-  it. This description is the main cross-agent activation surface.>
+  <Brief capability and precise trigger. Add an exclusion only to prevent likely
+  misrouting; keep workflow details in the body.>
 ---
 
 # <Display Name>
@@ -27,11 +27,19 @@ description: >-
 
 <Files, sections, formats, or response shape the agent must produce.>
 
-## Safety And Approval Rules
+## Scope And Authorization
+
+<User instructions override skill defaults within host permissions. Preserve
+existing authorization, and distinguish creating a guide from executing it.>
 
 - Agent may:
 - Agent must ask before:
 - Agent must not:
+
+## Completion
+
+<Observable deliverable and checks. Distinguish an execution-ready result from
+a requested draft with critical gaps; avoid repeated confirmation.>
 
 ## Resource Map
 

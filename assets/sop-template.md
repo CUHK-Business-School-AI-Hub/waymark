@@ -1,75 +1,52 @@
+<!-- Adapt this template to the audience and process. Merge or omit irrelevant
+sections; remove these comments from the delivered document. Do not invent
+missing facts to fill fields. If a critical gap prevents execution, mark the
+status Draft and record the gap under Open Questions. -->
 # SOP: <Name>
 
-## Metadata
-
+- Status: Draft / Ready
 - Owner:
-- Department:
-- Version:
-- Status:
-- Last Updated:
-- Intended User: Human / Agent / Hybrid
-- Tags:
+- Last updated:
+- Intended audience:
 
-## Purpose
+## Purpose And Scope
 
-## Physical Context
+## When And Who
 
-## Scope
+<!-- Trigger or cadence, executor, and relevant handoffs. -->
 
-## Non-Scope
+## Inputs And Tools
 
-## Roles And Responsibilities
+## Workflow And Outputs
 
-- Requester:
-- Executor:
-- Approver:
-- Reviewer:
-- Maintainer:
+## Exceptions
 
-## Inputs
+<!-- What can go wrong or fall outside scope, and who handles it. -->
 
-## Outputs
-
-## Tools And Resources
-
-## Positive Screening
-
-## Negative Screening
-
-## Workflow
-
-## Decision Points
-
-## Human Approval Gates
-
-## Agent Operating Rules
-
-- Agent may:
-- Agent must ask before:
-- Agent must not infer:
-
-## Stop Conditions
-
-## Exceptions And Escalation
-
-## Verification
-
-## Examples
-
-## Counterexamples
+## Completion Check
 
 ## Maintenance
 
-- Review cadence:
-- Update triggers:
-- Change log:
+<!-- Who updates the guide and what prompts a review. -->
+
+<!-- Add the following only when applicable. -->
+
+## Screening Rules And Examples
+
+<!-- For screening or monitoring: qualifying cases, exclusions, examples and
+counterexamples; add sources, deduplication, severity and escalation for monitoring. -->
+
+## Human And Agent Responsibilities
+
+<!-- For agent/hybrid work: authorized actions, actual approval requirements,
+evidence, stop conditions and escalation. -->
+
+## Learning And Readiness
+
+<!-- For onboarding: immediate essentials, supervised practice and readiness. -->
 
 ## Sources
 
-## Confirmed Facts
-
 ## Assumptions
-
-## Unknowns
 
 ## Open Questions

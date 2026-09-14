@@ -21,12 +21,12 @@ Waymark is a good fit for recurring work: monitoring, onboarding, screening, app
 
 ## What working with Waymark feels like
 
-1. **Start with your situation.** Waymark reads relevant existing documents and asks about the people, tools, timing, and practical constraints.
-2. **Work through the tricky parts.** It asks one question at a time during exploration, offers a suggested answer when useful, and gently challenges assumptions that could cause problems. For major choices without an obvious best practice, it compares viable options.
+1. **Start with your situation.** Waymark uses relevant existing documents, then asks about people, tools, timing, and practical constraints where important details are missing.
+2. **Work through the tricky parts.** It asks one question at a time during exploration, offers a suggested answer when useful, and gently challenges assumptions that could cause problems. For unresolved choices with meaningful tradeoffs, it compares viable options. It uses information you have already supplied and skips unnecessary questions.
 3. **Make the boundaries clear.** Together, you identify what belongs, what should be excluded, and what needs human judgment. Uncertain details stay visible.
-4. **Save something useful.** When the discussion is ready, Waymark checks whether you'd like it written up. The default home is `docs/SOPS/`, with an index to help you find it again.
+4. **Save something useful.** If you have asked for a guide, Waymark writes it once there is enough information, without asking you to authorize saving again. If you only want to talk, it keeps the result in the conversation. The default home is `docs/SOPS/`, with an index to help you find it again.
 
-The output can be a guide for people, an agent playbook, a combined workflow, or a draft skill. Documents use your language unless you request another one.
+The output can be a guide for people, an agent playbook, a combined workflow, or a draft skill. Documents use your language unless you request another one. Only useful sections are included. If you request a draft before critical decisions are settled, those gaps are listed clearly and the guide is marked as a draft.
 
 ## Install
 
@@ -77,8 +77,6 @@ The guide records the agreed steps, examples and counterexamples, checks, owners
 Waymark is inspired by Matt Pocock's [grill-me](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) and its habit of questioning a plan before running with it. Thank you, Matt, for sharing that approach.
 
 Waymark brings that spirit to everyday operations, with attention to tacit knowledge, inclusion and exclusion criteria, human responsibilities, and a document someone else can follow later. It is maintained independently and doesn't require the upstream skills to be installed.
-
-For an upstream comparison and proposed next improvements, see the [practice review](docs/research/2026-09-12-upstream-practices.md) (Simplified Chinese). Those proposals are separate from the current behavior described here.
 
 ## Inside the skill
 

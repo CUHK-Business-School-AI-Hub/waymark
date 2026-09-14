@@ -1,245 +1,84 @@
 ---
 name: waymark
 description: >-
-  Turn fuzzy operational knowledge into durable human SOPs or agent execution
-  playbooks. Use when a manager, operator, domain expert, or non-technical
-  stakeholder describes a vague recurring process, monitoring routine,
-  onboarding plan, screening workflow, approval workflow, research workflow, or
-  human-agent collaboration pattern and wants Codex to interview them, challenge
-  assumptions, compare major options, clarify positive and negative screening
-  criteria, gather physical-world context, optionally research external sources,
-  and land the result as reusable Markdown under docs/SOPS/. Also use when the
-  user asks to convert chat-only operational intent into an SOP, playbook, agent
-  skill draft, checklist, or maintainable execution guideline. Do not use for
-  already-clear one-off tasks unless the user wants a reusable SOP artifact.
+  Turn recurring operational know-how into reusable SOPs, human-agent playbooks,
+  or skill drafts. Use when clarifying, documenting, or improving a repeatable
+  process. Skip one-off tasks unless the user wants a reusable guide.
 ---
 
 # Waymark
 
-## Purpose
+Help people turn practical experience into a guide another person or agent can follow without hidden chat context. Preserve tacit judgment, real-world constraints, inclusion and exclusion criteria, and clear responsibilities.
 
-Convert ambiguous operational intent into reusable Markdown waymarks: human SOPs, agent execution playbooks, or a combined human-agent operating guide. The skill succeeds when a future human or agent can execute the process by reading the file instead of relying on hidden chat context.
+## Intent And Scope
 
-Waymark is a lightweight operational subset of constitution-style governance with a friendlier interview layer. It borrows the one-question-at-a-time discipline of grilling, but aims for practical SOP artifacts rather than deep software architecture.
+- Follow the user's explicit instructions over this skill's defaults, within the host's permissions. Preserve their audience, language, format, existing conventions, and authorization across turns.
+- A request to create, update, or save a guide authorizes the corresponding local document work. If sufficient information is available, finish that work without asking again whether to draft or save.
+- A request only to discuss or explore does not authorize file creation. When useful, offer to save the agreed process once; respect a request to keep it in conversation.
+- Writing a playbook does not authorize executing it, scheduling jobs, connecting services, publishing, or sending messages. Describe those actions only when relevant to the requested process.
 
-## Core Principles
+## Understand What Is Missing
 
-- Interview before drafting. Gather the user's physical-world knowledge, tacit judgment, tools, people, timing, exceptions, and real constraints before writing the SOP.
-- Challenge constructively. Do not merely polish the user's first framing. Flag hidden assumptions, vague accountability, unsafe automation, weak sources, missing failure handling, unrealistic human burden, and ambiguous screening criteria.
-- Do not infer critical context. Mark uncertain points as `Assumptions`, `Unknowns`, or `Open Questions` instead of filling gaps with confident prose.
-- Ask one question at a time when the conversation is still exploratory. Include a recommended default answer when helpful.
-- Capture both positive and negative screening. Ask what qualifies, what looks similar but does not qualify, what must be ignored, and what must be escalated.
-- For major decisions, unless there is a clear established best practice, present at least two viable options before recommending one.
-- Separate human SOP content from agent execution rules when both audiences matter.
-- When discussion appears near completion, always ask whether to land the document in `docs/SOPS/` instead of letting the knowledge remain only in chat.
+Use the conversation and relevant existing documents first. Read only what helps this process: an existing SOP, supplied notes, project instructions, or an applicable policy. Preserve the existing SOP home; otherwise default to `docs/SOPS/`.
 
-## Operating Flow
+Determine whether the guide is for people, agents, both, or a future skill. Infer this from clear context instead of making the user classify it again. For a fully specified request or a narrow update, proceed directly to the artifact.
 
-1. Classify the requested waymark.
-   - Human SOP: for people to follow.
-   - Agent playbook: for an agent to execute or assist with.
-   - Hybrid guide: for human-agent collaboration, training, monitoring, review, or escalation.
-   - Skill draft: when the output should later become a formal agent skill for Codex, Cursor, and Claude Code.
+Interview when important knowledge is missing:
 
-2. Discover existing context.
-   - Read existing SOP assets if present: `docs/SOPS/`, `SOPS/`, `docs/PLAYBOOKS/`, `README.md`, existing onboarding docs, glossary files, policy files, templates, and relevant project instructions.
-   - Preserve existing naming, ownership, and folder conventions.
-   - If no SOP home exists, default to `docs/SOPS/`.
+- Ask about the work as it actually happens: people, tools, timing, handoffs, exceptions, local terminology, and judgments experienced colleagues make.
+- Check facts available through authorized files or tools yourself. Ask the user for unavailable facts, conflicts, preferences, or decisions that materially affect the result; do not repeat questions already answered.
+- Resolve dependencies in order: establish purpose and scope before choosing thresholds or execution details.
+- During exploration, default to one useful question at a time. Explain why it matters or suggest a default when helpful. If the user prefers a batch, group independent questions; defer questions that depend on unresolved answers.
+- Use natural language suited to the user. Question, risk, and recommendation labels are optional, not a script to repeat.
 
-3. Interview for physical-world context.
-   - Identify who does the work, when it happens, where information lives, what tools are used, what records are produced, and what exceptions occur in reality.
-   - Ask for tacit knowledge: what experienced people know, what newcomers misunderstand, what the team treats as obvious, and which terms have local meanings.
-   - Use `references/question-bank.md` only for relevant prompts; do not ask the whole bank.
+Read [references/question-bank.md](references/question-bank.md) when you need prompts for a missing area. Select relevant questions rather than walking through the bank.
 
-4. Challenge and compare options.
-   - Challenge before drafting when the plan contains hidden assumptions, unclear accountability, vague screening, unsafe automation, missing failure handling, unverifiable outputs, or unrealistic execution burden.
-   - For each major decision without an obvious best practice, offer at least two options, tradeoffs, a recommendation, and the human decision needed.
+## Exercise Judgment
 
-5. Research when needed.
-   - Browse or search when the SOP depends on current laws, platform rules, market definitions, product information, public incidents, tool capabilities, industry practices, or external references.
-   - Record source links and retrieval dates in the SOP.
-   - Make clear which recommendations are inferred from sources rather than stated directly by them.
+Challenge assumptions when they create a concrete problem with correctness, feasibility, accountability, or execution. Explain the consequence and propose an adjustment. Do not manufacture objections to fill a review step.
 
-6. Draft or update the artifact.
-   - Use the user's language for the final SOP unless the user asks otherwise.
-   - Prefer one concise file per SOP under `docs/SOPS/<slug>.md`.
-   - Maintain `docs/SOPS/README.md` as an index when creating or updating SOPs.
-   - Use `assets/sop-template.md` for new SOPs and `assets/sops-readme-template.md` when creating the index.
-   - Mark unresolved points explicitly. Do not leave placeholders such as `TBD`, `as discussed`, or angle-bracket template text in final files unless they are inside `Open Questions`.
-   - If drafting an agent skill, follow `references/cross-agent-compatibility.md` and use `assets/portable-skill-template.md`.
+Compare viable alternatives when an unresolved choice has materially different outcomes. Explain the tradeoff and recommend an approach; ask the user to decide when their priorities or authority are needed. Respect choices already made and use established defaults for routine details. A formal options table is useful only when it helps the decision.
 
-7. Review before finishing.
-   - Read `references/review-rubric.md` and self-check the SOP for missing screening, hidden assumptions, absent owner, weak verification, and unsafe automation.
-   - Summarize what changed, what remains uncertain, and what requires human review.
+For boundary-sensitive processes, capture both qualifying cases and exclusions, including examples that look relevant but should not qualify. Preserve human judgment where the process needs it; do not invent owners, authority, thresholds, or approval requirements.
 
-## Required Conversation Behaviors
+Distinguish missing information by its effect:
 
-### One-Question Interview
+- **Critical gap:** An unknown that changes scope, responsibilities, authorization, screening, or safe execution. Ask a focused question before treating the affected procedure as ready. If the user wants a draft now, save a clearly marked draft with these gaps under Open Questions and do not invent executable defaults for them.
+- **Routine detail:** A reversible presentation or organization choice. Choose a reasonable default consistent with the user's context and continue.
 
-When the user is still clarifying a vague process, ask one high-leverage question at a time. Prefer:
+Research when the guide depends on current external facts or the user requests it. Record supporting links and retrieval dates, and distinguish source facts from recommendations. If a required source is unavailable, identify the affected gap rather than claiming verification.
 
-```text
-Question: <one question>
-Why it matters: <risk or boundary>
-My recommended default: <reasonable default>
-```
+## Write The Smallest Useful Guide
 
-Ask multiple questions at once only when the user explicitly asks for a checklist or when collecting a small set of factual fields before writing.
+Use the user's requested language and format. Default to one Markdown file per process at `docs/SOPS/<slug>.md`, maintaining `docs/SOPS/README.md` as its index. Keep an existing project convention when present.
 
-### Constructive Challenge
+For a new SOP, adapt [assets/sop-template.md](assets/sop-template.md); for a new index, use [assets/sops-readme-template.md](assets/sops-readme-template.md). These are starting points. Merge or omit sections that do not help the audience; do not fill irrelevant headings merely because a template contains them.
 
-When challenging the user's plan, use this shape:
+A usable guide needs:
 
-```text
-I want to challenge one assumption here: <assumption>.
-Risk: <what can fail or be harmed>.
-Recommended adjustment: <safer default>.
-Decision needed: <what the human must confirm>.
-```
+- Purpose, intended audience, and scope.
+- Who performs and owns the work, when it starts, and the inputs or tools needed.
+- Actionable steps, expected outputs or handoffs, and an observable completion check.
+- Relevant exceptions and what to do when the process cannot proceed.
 
-Do not use challenge as performative disagreement. Challenge only when it improves correctness, safety, maintainability, or executability.
+Add detail where the process needs it:
 
-### Major Decision Options
+- **Screening or monitoring:** Inclusion and exclusion rules with examples and counterexamples; for monitoring, sources, cadence, deduplication, severity, and escalation. Record false-positive versus false-negative priorities when they affect screening decisions.
+- **Onboarding:** Immediate essentials versus judgment learned through supervised practice, with observable readiness checks.
+- **Agent or hybrid execution:** Human and agent responsibilities, authorized actions, actions requiring approval, evidence requirements, stop conditions, and escalation. Do not impose approval gates on unrelated low-impact steps.
+- **Maintenance:** Who updates a reusable guide and when, using the team's existing conventions where available.
+- **Uncertainty or external evidence:** Sources, assumptions, or open questions as needed. Use separate facts and unknowns sections only if they clarify the guide.
 
-For major decisions, use:
+For a skill draft, read [references/cross-agent-compatibility.md](references/cross-agent-compatibility.md) and adapt [assets/portable-skill-template.md](assets/portable-skill-template.md). Keep one canonical `SKILL.md` with portable core behavior and thin optional adapters. Support Codex, Cursor, and Claude Code unless the user narrows the target.
 
-```markdown
-Decision: <question>
+## Finish At The Right Point
 
-Option A: <approach>
-- Pros:
-- Cons:
-- Best when:
+Stop interviewing when the information needed for the requested deliverable is available. Do not require every question-bank topic to be discussed or seek agreement on routine document choices.
 
-Option B: <approach>
-- Pros:
-- Cons:
-- Best when:
+Before declaring a guide ready, apply the relevant checks in [references/review-rubric.md](references/review-rubric.md). Fix issues within the agreed scope. A blocker to execution is not a blocker to saving a draft the user requested.
 
-Recommendation:
-<recommended option and why>
+For an authorized file deliverable, completion means the guide and applicable index are written, references resolve, and the content can be followed without chat history. Check for unsupported facts, missing critical decisions, and unfinished template text. Keep unresolved items under Open Questions and mark the guide as a draft when they block execution.
 
-Human decision needed:
-<confirmation or unresolved tradeoff>
-```
+For discussion-only work, summarize the agreed process and remaining questions without writing files. Do not treat “that's enough” as a reason to reopen a finished discussion.
 
-Major decisions include automation level, trigger cadence, information sources, screening thresholds, approval gates, escalation rules, output format, owner, maintenance cadence, risk tolerance, and whether humans or agents execute the work.
-
-### Document Landing Prompt
-
-When the conversation seems near completion, the user says phrases like "差不多", "可以了", "先这样", "明白了", "good enough", or the key decisions are clear enough to draft, ask:
-
-```text
-We now have enough context to land this as a reusable SOP or agent playbook. Should I write it into docs/SOPS/ now?
-```
-
-If a few critical details are still missing, ask:
-
-```text
-This discussion feels close to landing. I still need <1-3 missing items>; after that I can write it into docs/SOPS/. Should we fill those in now?
-```
-
-## Output Contract
-
-Default file layout:
-
-```text
-docs/SOPS/
-├── README.md
-└── <sop-slug>.md
-```
-
-Use one SOP file for each recurring operational process. Create additional files only when the user explicitly wants multiple SOPs or a glossary would clearly reduce repeated explanation.
-
-Each SOP should include the relevant sections from this minimum set:
-
-- Metadata
-- Purpose
-- Intended User
-- Physical Context
-- Scope
-- Non-Scope
-- Roles And Responsibilities
-- Inputs
-- Outputs
-- Tools And Resources
-- Positive Screening
-- Negative Screening
-- Workflow
-- Decision Points
-- Human Approval Gates
-- Agent Operating Rules
-- Stop Conditions
-- Exceptions And Escalation
-- Verification
-- Examples And Counterexamples
-- Maintenance
-- Sources
-- Confirmed Facts
-- Assumptions
-- Unknowns
-- Open Questions
-
-Keep the SOP as shallow as the work deserves. Do not turn simple operational guidance into a complex system design document.
-
-## Cross-Agent Compatibility
-
-Waymark itself should stay portable: a plain skill folder with `SKILL.md`, optional `references/`, optional `assets/`, and UI metadata only as optional adapter material. Do not make the core workflow depend on Codex-only, Cursor-only, or Claude-only files.
-
-When installing or recommending installation targets, use tool-native locations:
-
-- Codex: the user's Codex skills directory or the repo's supported skill location.
-- Cursor: `.cursor/skills/<skill-name>/SKILL.md` for skills, `.cursor/rules/*.mdc` for persistent project rules.
-- Claude Code: `.claude/skills/<skill-name>/SKILL.md` for skills, `CLAUDE.md` and `.claude/rules/*.md` for persistent project rules.
-
-When Waymark creates an agent skill draft, make the draft portable across Codex, Cursor, and Claude Code by default:
-
-- Use a canonical `SKILL.md` as the single source of truth.
-- Keep frontmatter to portable fields unless the user asks for a tool-specific adapter.
-- Put detailed question banks, rubrics, examples, and templates in `references/` or `assets/`.
-- Avoid putting core behavior only in `agents/openai.yaml`, `CLAUDE.md`, `.cursor/rules/`, or another adapter file.
-- If adapters are needed, keep them thin and point back to the canonical `SKILL.md`.
-- Include installation notes for all three targets when the user asks for a distributable skill.
-
-Generated skill drafts should not assume they are only for Codex unless the user explicitly narrows the target.
-
-## Common Patterns
-
-### Monitoring Playbook
-
-Use for recurring research, news, product, competitor, risk, or sentiment monitoring. Emphasize sources, screening thresholds, deduplication, severity, output format, escalation, and maintenance of tracked entities.
-
-Example concerns:
-- What counts as a new product versus a promotion, repackaging, rumor, or duplicate report?
-- Which brands, sources, regions, and languages are in scope?
-- Is the process optimized to avoid false positives or false negatives?
-- What requires immediate escalation to a human?
-
-### Onboarding SOP
-
-Use for training plans, role ramp-up, and human-agent collaboration habits. Separate:
-- Knowledge and skills needed in the first days.
-- Skills learned through supervised work over weeks.
-- Long-term judgment built through examples, reflection, and review loops.
-- How the new person should collaborate with specialized agents safely.
-
-### Screening Workflow
-
-Use for intake, triage, qualification, lead review, incident review, compliance checks, hiring screens, and other boundary-heavy tasks. Emphasize positive examples, counterexamples, exclusion rules, and escalation.
-
-### Human-Agent Collaboration Guide
-
-Use when a process mixes human judgment and agent support. Emphasize what the agent may do, what it must not infer, what outputs need human approval, and how learning from execution should update the SOP.
-
-### Portable Agent Skill Draft
-
-Use when the process should become a reusable agent skill. Emphasize trigger description, interview protocol, challenge rules, output contract, resources, validation, and installation targets for Codex, Cursor, and Claude Code.
-
-## Resource Map
-
-- Read `references/question-bank.md` when selecting interview questions.
-- Read `references/review-rubric.md` before declaring an SOP ready.
-- Read `references/cross-agent-compatibility.md` when creating or reviewing an agent skill draft.
-- Use `assets/sop-template.md` as the default SOP structure.
-- Use `assets/sops-readme-template.md` for a new SOP index.
-- Use `assets/portable-skill-template.md` when the output is a skill draft.
+Report the result briefly: where the guide is, whether it is ready or a draft, and any material decisions still needed. Once these checks pass, finish rather than expanding the task or repeating review.

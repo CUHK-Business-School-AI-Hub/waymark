@@ -1,6 +1,8 @@
 # Waymark Review Rubric
 
-Use this before declaring a Waymark SOP or agent playbook ready.
+Use the checks relevant to the audience and process before declaring a guide ready. Review content, not heading counts. Fix issues within the requested scope; do not expand the task to satisfy inapplicable checks.
+
+Blocking issues prevent a guide from being declared ready for execution. They do not prevent saving an explicitly requested draft: mark it Draft, put critical gaps under Open Questions, and do not invent the missing decisions.
 
 ## Blocking Issues
 
@@ -10,7 +12,7 @@ Use this before declaring a Waymark SOP or agent playbook ready.
 - Positive screening exists but negative screening is missing.
 - Negative screening exists but lacks counterexamples.
 - Agent autonomy is described without human approval gates for high-risk actions.
-- A major decision was presented as the only path even though no clear best practice exists.
+- An unresolved consequential tradeoff was silently decided without the necessary user priorities or authority.
 - Sources are required but not listed, or current external facts were not verified.
 - The SOP contains unresolved placeholders such as `TBD`, `TODO`, `<placeholder>`, or `as discussed` outside `Open Questions`.
 - Verification is missing or cannot be observed.
@@ -22,7 +24,7 @@ Use this before declaring a Waymark SOP or agent playbook ready.
 - The workflow describes ideal behavior but not common exceptions.
 - The output format is vague.
 - The maintenance owner or review cadence is missing.
-- Examples exist but no counterexamples are included.
+- A boundary-sensitive process has examples but lacks useful counterexamples.
 - The burden on human executors has not been checked.
 - Terms with local meanings are not defined.
 - The SOP does not say whether it is for humans, agents, or both.
@@ -30,7 +32,7 @@ Use this before declaring a Waymark SOP or agent playbook ready.
 ## Human SOP Checks
 
 - The workflow can be followed by the intended person without hidden training.
-- The SOP separates short-term required knowledge from long-term judgment.
+- For training or onboarding, the SOP separates immediate essentials from judgment developed through practice.
 - Time burden, skipped-step risk, and training needs are acknowledged.
 - Records and handoffs are clear.
 
@@ -40,7 +42,7 @@ Use this before declaring a Waymark SOP or agent playbook ready.
 - Tools, sources, inputs, and output format are explicit.
 - Conflicting or insufficient evidence has a defined behavior.
 - Escalation criteria are concrete.
-- The SOP states whether false positives or false negatives are more costly.
+- For screening, the SOP states false-positive versus false-negative priorities when they affect decisions.
 
 ## Agent Skill Draft Checks
 
@@ -63,3 +65,12 @@ Use this before declaring a Waymark SOP or agent playbook ready.
 - Learning-by-doing loops are explicit.
 - Human-agent collaboration skills and verification habits are included.
 - Readiness criteria are observable.
+
+## Interaction And Completion Checks
+
+- Existing facts and settled decisions were reused; only material gaps prompted questions.
+- Already-authorized local drafting or saving did not require repeated confirmation.
+- Discussion-only requests produced no files.
+- A requested file deliverable and its applicable index exist, with valid local references.
+- The final response accurately distinguishes a ready guide from a draft with execution blockers.
+- Once relevant checks pass, stop; do not repeat reviews without a new issue.
